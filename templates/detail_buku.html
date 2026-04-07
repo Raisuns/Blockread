@@ -1,0 +1,50 @@
+{% extends "layout.html" %}
+
+{% block content %}
+
+<div class="max-w-3xl mx-auto bg-white p-6 rounded-xl shadow">
+    
+    <div class="flex gap-6 items-start">
+
+    <img src="{{ url_for('static', filename='img/' + (book['cover'] if book['cover'] else 'default.png')) }}"
+         class="w-40 rounded-lg shadow">
+
+    <div>
+        <!-- semua info buku di sini -->
+    </div>
+
+</div>
+
+    <h1 class="text-2xl font-bold text-[#4B3935] mb-2">
+        {{ book['title'] }}
+    </h1>
+
+    <p class="text-gray-600 mb-4">
+        by {{ book['author'] }}
+    </p>
+
+    <p class="mb-4 text-gray-700">
+        {{ book['description'] }}
+    </p>
+
+    <p class="text-sm text-gray-500 mb-2">
+        Code: {{ book['code'] }}
+    </p>
+
+    <p class="text-sm text-gray-500 mb-4">
+        Location: {{ book['location'] }}
+    </p>
+
+    {% if book['stock'] > 0 %}
+        <form method="POST" action="/pinjam/{{ book['id'] }}">
+            <button class="bg-[#4B3935] text-white px-4 py-2 rounded hover:bg-[#3a2c29]">
+                Pinjam Buku
+            </button>
+        </form>
+    {% else %}
+        <p class="text-red-500">Out of Stock</p>
+    {% endif %}
+
+</div>
+
+{% endblock %}

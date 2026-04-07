@@ -1,0 +1,145 @@
+{% extends "admin_layout.html" %}
+
+{% block content %}
+
+<!-- HEADER -->
+<h1 class="text-2xl font-bold mb-6">📊 Dashboard Admin</h1>
+
+<div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-6">
+
+    <div class="bg-white p-6 rounded-xl shadow flex justify-between items-center">
+        <div>
+            <p class="text-gray-500">Total Buku</p>
+            <h2 class="text-3xl font-bold text-blue-600">{{ total_books }}</h2>
+        </div>
+        <div class="text-blue-400 text-3xl">📖</div>
+    </div>
+
+    <div class="bg-white p-6 rounded-xl shadow flex justify-between items-center">
+        <div>
+            <p class="text-gray-500">Peminjaman Aktif</p>
+            <h2 class="text-3xl font-bold text-green-600">{{ active_borrowings }}</h2>
+        </div>
+        <div class="text-green-400 text-3xl">✔</div>
+    </div>
+
+    <div class="bg-white p-6 rounded-xl shadow flex justify-between items-center">
+        <div>
+            <p class="text-gray-500">User</p>
+            <h2 class="text-3xl font-bold text-red-500">{{ total_users }}</h2>
+        </div>
+        <div class="text-red-400 text-3xl">👤</div>
+    </div>
+
+</div>
+<!-- STATS -->
+<div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+
+    <!-- TOTAL BOOKS -->
+    <div class="bg-white p-6 rounded-xl shadow">
+        <h2 class="text-gray-500 text-sm">Total Books</h2>
+        <p class="text-2xl font-bold text-[#4B3935] mt-2">
+            {{ total_books }}
+        </p>
+    </div>
+
+    <!-- TOTAL USERS -->
+    <div class="bg-white p-6 rounded-xl shadow">
+        <h2 class="text-gray-500 text-sm">Total Users</h2>
+        <p class="text-2xl font-bold text-[#4B3935] mt-2">
+            {{ total_users }}
+        </p>
+    </div>
+
+    <!-- ACTIVE BORROW -->
+    <div class="bg-white p-6 rounded-xl shadow">
+        <h2 class="text-gray-500 text-sm">Active Borrowings</h2>
+        <p class="text-2xl font-bold text-[#4B3935] mt-2">
+            {{ active_borrowings }}
+        </p>
+    </div>
+
+</div>
+
+<!-- CARD ADMIN -->
+<div class="grid grid-cols-3 gap-6 mb-6">
+
+    <div class="bg-white p-4 rounded-xl shadow">
+        <p class="text-gray-500">Total Buku</p>
+        <h2 class="text-2xl font-bold text-blue-600">{{ total_books }}</h2>
+    </div>
+
+    <div class="bg-white p-4 rounded-xl shadow">
+        <p class="text-gray-500">Active Borrowings</p>
+        <h2 class="text-2xl font-bold text-green-600">{{ active_borrowings }}</h2>
+    </div>
+
+    <div class="bg-white p-4 rounded-xl shadow">
+        <p class="text-gray-500">Users</p>
+        <h2 class="text-2xl font-bold text-red-500">{{ total_users }}</h2>
+    </div>
+
+</div>
+
+<!-- RECENT BORROW -->
+<div class="bg-white rounded-xl shadow-md overflow-hidden">
+
+    <div class="p-4 border-b">
+        <h2 class="font-semibold text-[#4B3935]">
+            Recent Borrowings
+        </h2>
+    </div>
+
+    <table class="w-full text-left">
+
+        <thead class="bg-[#4B3935] text-white">
+            <tr>
+                <th class="p-4">User</th>
+                <th class="p-4">Book</th>
+                <th class="p-4">Date</th>
+                <th class="p-4">Status</th>
+            </tr>
+        </thead>
+
+        <tbody>
+
+            <tr class="border-b">
+                <td class="p-4">Armanicky</td>
+                <td class="p-4">Atomic Habits</td>
+                <td class="p-4">10 Mar 2026</td>
+                <td class="p-4">
+                    <span class="bg-green-100 text-green-700 px-2 py-1 rounded text-sm">
+                        Active
+                    </span>
+                </td>
+            </tr>
+
+            <tr class="border-b">
+                <td class="p-4">Rayyan</td>
+                <td class="p-4">Deep Work</td>
+                <td class="p-4">08 Mar 2026</td>
+                <td class="p-4">
+                    <span class="bg-red-100 text-red-700 px-2 py-1 rounded text-sm">
+                        Overdue
+                    </span>
+                </td>
+            </tr>
+
+            <tr>
+                <td class="p-4">Dimas</td>
+                <td class="p-4">Start With Why</td>
+                <td class="p-4">05 Mar 2026</td>
+                <td class="p-4">
+                    <span class="bg-gray-200 text-gray-700 px-2 py-1 rounded text-sm">
+                        Returned
+                    </span>
+                </td>
+            </tr>
+
+        </tbody>
+
+    </table>
+
+</div>
+
+{% endblock %}

@@ -1,0 +1,68 @@
+{% extends "admin_layout.html" %}
+
+{% block content %}
+
+<h1 class="text-2xl font-bold mb-6">👥 User Management</h1>
+
+<div class="bg-white rounded-xl shadow overflow-hidden">
+
+    <table class="w-full text-left">
+
+        <thead class="bg-gray-100">
+            <tr>
+                <th class="p-3">ID</th>
+                <th class="p-3">Name</th>
+                <th class="p-3">Username</th>
+                <th class="p-3">Email</th>
+                <th class="p-3">Role</th>
+                <th class="p-3">Action</th>
+            </tr>
+        </thead>
+
+        <tbody>
+
+        {% for u in users %}
+        <tr class="border-b hover:bg-gray-50 transition">
+
+            <td class="p-3">{{ u['id'] }}</td>
+            <td class="p-3">{{ u['name'] }}</td>
+            <td class="p-3">{{ u['username'] }}</td>
+            <td class="p-3">{{ u['email'] }}</td>
+
+            <td class="p-3">
+                {% if u['role'] == 'admin' %}
+                <span class="bg-purple-100 text-purple-700 px-2 py-1 rounded text-sm">
+                    Admin
+                </span>
+                {% else %}
+                <span class="bg-gray-200 text-gray-700 px-2 py-1 rounded text-sm">
+                    User
+                </span>
+                {% endif %}
+            </td>
+
+            <td class="p-3">
+                {% if u['id'] != session['user_id'] %}
+<form method="POST" action="/admin/user/delete/{{ u['id'] }}"
+      onsubmit="return confirm('Hapus user ini?')">
+
+    <button class="bg-red-100 text-red-700 px-3 py-1 rounded text-sm">
+        Delete
+    </button>
+
+</form>
+{% else %}
+<span class="text-gray-400 text-sm">You</span>
+{% endif %}
+            </td>
+
+        </tr>
+        {% endfor %}
+
+        </tbody>
+
+    </table>
+
+</div>
+
+{% endblock %}

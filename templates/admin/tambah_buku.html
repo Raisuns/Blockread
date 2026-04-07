@@ -1,0 +1,29 @@
+{% extends "admin_layout.html" %}
+
+{% block content %}
+
+<h1 class="text-2xl font-bold mb-6">Tambah Buku</h1>
+<form method="POST" action="/admin/buku/tambah" enctype="multipart/form-data">
+<form method="POST" action="/admin/buku/tambah" class="space-y-4 max-w-xl">
+
+    <input name="code" placeholder="Kode Buku" class="border p-2 w-full">
+
+    <input name="title" placeholder="Judul Buku" class="border p-2 w-full">
+
+    <input name="author" placeholder="Author" class="border p-2 w-full">
+
+    <input name="location" placeholder="Lokasi Rak" class="border p-2 w-full">
+
+    <textarea name="description" placeholder="Deskripsi" class="border p-2 w-full"></textarea>
+
+    <input name="stock" type="number" placeholder="Stock" class="border p-2 w-full">
+
+    <input type="file" name="cover" class="border p-2 w-full">
+
+    <button class="bg-[#4B3935] text-white px-4 py-2 rounded">
+        Simpan Buku
+    </button>
+
+</form>
+
+{% endblock %}

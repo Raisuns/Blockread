@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>BlockRead</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+
+<body class="bg-[#F0E7D5]">
+
+<!-- NAVBAR -->
+<nav class="flex justify-between items-center px-8 py-4 bg-[#4B3935] text-white shadow">
+    <h1 class="font-bold text-lg">BlockRead</h1>
+
+    <div class="space-x-4">
+        <a href="/login" class="hover:underline">Login</a>
+        <a href="/register" class="bg-white text-[#4B3935] px-4 py-2 rounded hover:opacity-90">
+            Register
+        </a>
+    </div>
+</nav>
+
+<!-- HERO -->
+<section class="text-center py-20 px-6">
+
+    <h1 class="text-5xl font-bold text-[#4B3935] mb-6">
+        Baca Lebih Mudah 📖
+    </h1>
+
+    <p class="text-gray-600 max-w-xl mx-auto mb-8">
+        Jelajahi ribuan buku, pinjam dengan cepat, dan kelola koleksi digitalmu dengan BlockRead.
+    </p>
+
+    <div class="flex justify-center gap-4">
+        <a href="/register">
+            <button class="bg-[#4B3935] text-white px-6 py-3 rounded-lg hover:bg-[#3a2c29]">
+                Mulai Sekarang
+            </button>
+        </a>
+
+        <a href="/login">
+            <button class="border border-[#4B3935] px-6 py-3 rounded-lg hover:bg-[#4B3935] hover:text-white">
+                Login
+            </button>
+        </a>
+    </div>
+
+</section>
+
+<!-- FEATURE -->
+<section class="grid md:grid-cols-3 gap-6 px-10 py-10 text-center">
+
+    <div class="bg-white p-6 rounded-xl shadow">
+        <h3 class="font-bold text-lg mb-2">📚 Koleksi Lengkap</h3>
+        <p class="text-gray-600">Temukan berbagai buku menarik</p>
+    </div>
+
+    <div class="bg-white p-6 rounded-xl shadow">
+        <h3 class="font-bold text-lg mb-2">⚡ Cepat & Mudah</h3>
+        <p class="text-gray-600">Pinjam buku hanya 1 klik</p>
+    </div>
+
+    <div class="bg-white p-6 rounded-xl shadow">
+        <h3 class="font-bold text-lg mb-2">📊 Dashboard Admin</h3>
+        <p class="text-gray-600">Kelola sistem dengan mudah</p>
+    </div>
+
+</section>
+
+<!-- PREVIEW BOOK -->
+<section class="px-10 py-16">
+
+    <h2 class="text-2xl font-bold text-[#4B3935] mb-8 text-center">
+        📖 Buku Populer
+    </h2>
+
+    <div class="grid md:grid-cols-3 gap-6">
+
+        {% for book in books %}
+        <div class="bg-white p-4 rounded-xl shadow hover:shadow-lg transition">
+
+            <img src="{{ url_for('static', filename='img/' + (book['cover'] if book['cover'] else 'default.png')) }}"
+                 class="w-full h-48 object-cover rounded mb-4">
+
+            <h3 class="font-semibold text-[#4B3935]">
+                {{ book['title'] }}
+            </h3>
+
+            <p class="text-sm text-gray-500">
+                {{ book['author'] }}
+            </p>
+
+        </div>
+        {% endfor %}
+
+    </div>
+
+</section>
+
+
+<!-- CTA -->
+<section class="bg-[#4B3935] text-white text-center py-12">
+
+    <h2 class="text-2xl font-bold mb-4">
+        Siap mulai membaca?
+    </h2>
+
+    {% if not session.get("user_id") %}
+    <a href="/register">
+        <button class="bg-white text-[#4B3935] px-6 py-3 rounded-lg font-semibold">
+            Daftar Sekarang →
+        </button>
+    </a>
+    {% else %}
+    <a href="/home">
+        <button class="bg-white text-[#4B3935] px-6 py-3 rounded-lg font-semibold">
+            Jelajahi Buku →
+        </button>
+    </a>
+    {% endif %}
+
+</section>
+
+</body>
+</html>

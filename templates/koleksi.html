@@ -1,0 +1,135 @@
+{% extends "layout.html" %}
+
+{% block content %}
+
+<!-- HEADER -->
+<div class="mb-8">
+    <h1 class="text-3xl font-bold text-[#4B3935] mb-2">
+        Book Collection
+    </h1>
+    <p class="text-gray-600">
+        Browse and find your favorite books
+    </p>
+</div>
+
+<!-- SEARCH -->
+<div class="mb-8">
+    <form method="GET" action="/koleksi">
+        <input 
+            type="text"
+            name="search"
+            placeholder="Search books..."
+            value="{{ request.args.get('search', '') }}"
+            class="w-full max-w-md px-5 py-3 border-2 border-[#4B3935]/60 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#4B3935]"
+        >
+    </form>
+</div>
+
+<!-- BOOK GRID -->
+<div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
+
+    {% for book in books %}
+    <div class="bg-white rounded-xl shadow-md p-4 hover:shadow-xl hover:-translate-y-1 transition duration-300 flex flex-col">
+
+        <!-- IMAGE -->
+        <img src="{{ url_for('static', filename='img/' + (book['cover'] if book['cover'] else 'default.png')) }}"
+     class="w-full object-cover rounded-lg mb-4">
+
+        <!-- TITLE -->
+        <h3 class="font-semibold text-[#4B3935]">
+            {{ book['title'] }}
+        </h3>
+
+        <!-- AUTHOR -->
+        <p class="text-sm text-gray-500">
+            {{ book['author'] }}
+        </p>
+
+        <!-- STATUS -->
+        {% if book['stock'] > 0 %}
+        <span class="inline-block mt-2 text-xs bg-green-100 text-green-700 px-2 py-1 rounded">
+            Available ({{ book['stock'] }})
+        </span>
+        {% else %}
+        <span class="inline-block mt-2 text-xs bg-red-100 text-red-700 px-2 py-1 rounded">
+            Out of Stock
+        </span>
+        {% endif %}
+
+        <!-- ACTION BUTTONS -->
+        <div class="mt-4 space-y-2">
+
+            <!-- DETAIL -->
+            <a href="/detail/{{ book['id'] }}">
+                <button class="w-full bg-gray-200 text-[#4B3935] py-2 rounded-lg hover:bg-gray-300 transition">
+                    View Detail
+                </button>
+            </a>
+
+            <!-- PINJAM -->
+            <button type="button"
+    onclick="openModal({{ book['id'] }}, '{{ book['title'] }}')" 
+    class="w-full bg-[#4B3935] text-white py-2 rounded-lg">
+    Pinjam Buku
+</button>
+
+        </div>
+
+    </div>
+    {% endfor %}
+
+</div>
+
+<!-- EMPTY STATE -->
+{% if books|length == 0 %}
+<p class="text-gray-500 mt-6">No books found.</p>
+{% endif %}
+
+
+<script>
+function openModal(id, title) {
+    document.getElementById("modalPinjam").classList.remove("hidden");
+    document.getElementById("judulBuku").innerText = title;
+
+    document.getElementById("formPinjam").action = "/pinjam/" + id;
+}
+
+function closeModal() {
+    document.getElementById("modalPinjam").classList.add("hidden");
+}
+</script>
+
+<!-- MODAL PINJAM -->
+<div id="modalPinjam" class="hidden fixed inset-0 bg-black bg-opacity-50 flex justify-center items-center z-50">
+
+    <div class="bg-white p-6 rounded-xl w-96 relative">
+
+        <button onclick="closeModal()" class="absolute top-2 right-3">✖</button>
+
+        <h2 class="text-xl font-bold mb-4">Pinjam Buku</h2>
+
+        <form method="POST" id="formPinjam">
+
+            <p id="judulBuku" class="mb-2 font-semibold"></p>
+
+            <input type="date" name="borrow_date" class="border p-2 w-full mb-3" required>
+
+            <input type="date" name="return_date" class="border p-2 w-full mb-3" required>
+
+            <textarea name="note" placeholder="Catatan" class="border p-2 w-full mb-3"></textarea>
+
+            <div class="flex justify-end gap-2">
+                <button type="button" onclick="closeModal()" class="bg-gray-400 text-white px-3 py-2 rounded">
+                    Batal
+                </button>
+
+                <button type="submit" class="bg-blue-600 text-white px-3 py-2 rounded">
+                    Pinjam
+                </button>
+            </div>
+
+        </form>
+
+    </div>
+</div>
+{% endblock %}

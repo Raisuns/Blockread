@@ -1,0 +1,62 @@
+{% extends "admin_layout.html" %}
+
+{% block content %}
+
+<div class="max-w-xl mx-auto bg-white p-6 rounded-xl shadow">
+
+    <h2 class="text-xl font-bold text-[#4B3935] mb-4">
+        Edit Book
+    </h2>
+
+   <form method="POST" action="/admin/buku/update/{{ book['id'] }}" enctype="multipart/form-data" class="space-y-4">
+
+    <div>
+        <label class="text-sm">Kode</label>
+        <input name="code" value="{{ book['code'] }}" class="border p-2 w-full rounded">
+    </div>
+
+    <div>
+        <label class="text-sm">Judul</label>
+        <input name="title" value="{{ book['title'] }}" class="border p-2 w-full rounded">
+    </div>
+
+    <div>
+        <label class="text-sm">Author</label>
+        <input name="author" value="{{ book['author'] }}" class="border p-2 w-full rounded">
+    </div>
+
+    <div>
+        <label class="text-sm">Lokasi</label>
+        <input name="location" value="{{ book['location'] }}" class="border p-2 w-full rounded">
+    </div>
+
+    <div>
+        <label class="text-sm">Deskripsi</label>
+        <textarea name="description" class="border p-2 w-full rounded">{{ book['description'] }}</textarea>
+    </div>
+
+    <div>
+        <label class="text-sm">Stock</label>
+        <input name="stock" type="number" value="{{ book['stock'] }}" class="border p-2 w-full rounded">
+    </div>
+
+    <!-- COVER -->
+    <div>
+        <label class="text-sm">Cover Buku</label>
+        <input type="file" name="cover" class="border p-2 w-full rounded">
+
+        {% if book['cover'] %}
+        <img src="{{ url_for('static', filename='img/' + book['cover']) }}"
+             class="mt-3 w-24 rounded shadow">
+        {% endif %}
+    </div>
+
+    <button class="bg-[#4B3935] text-white px-4 py-2 rounded hover:bg-[#3a2c29]">
+        Update Buku
+    </button>
+
+</form>
+
+</div>
+
+{% endblock %}

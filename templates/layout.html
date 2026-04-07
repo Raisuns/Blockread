@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <title>BlockRead</title>
+
+    <!-- Tailwind -->
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+
+<body class="bg-[#F0E7D5] min-h-screen">
+
+    <!-- NAVBAR -->
+    <nav class="bg-[#4B3935] text-white px-6 py-4 flex justify-between items-center shadow-md">
+
+        <h1 class="font-bold text-lg">BlockRead</h1>
+
+        <div class="space-x-4 flex items-center">
+
+            <a href="/" class="hover:text-gray-300 transition">Home</a>
+            <a href="/koleksi" class="hover:text-gray-300 transition">Collection</a>
+
+            {% if session.get("username") %}
+    <a href="/profile" class="hover:underline">
+         {{ session["username"] }}
+    </a>
+
+    <a href="/login" class="hover:underline">
+        Login
+    </a>
+
+                {% if session.get('role') == 'admin' %}
+                    <a href="/admin" class="hover:text-gray-300 transition font-semibold">Admin</a>
+                {% endif %}
+
+                <a href="/logout" class="text-red-300 hover:text-red-500 transition">Logout</a>
+
+            {% else %}
+                <a href="/login" class="hover:text-gray-300 transition">Login</a>
+                <a href="/register" class="hover:text-gray-300 transition">Register</a>
+            {% endif %}
+
+        </div>
+
+    </nav>
+
+    <!-- FLASH MESSAGE -->
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% if messages %}
+        <div class="max-w-4xl mx-auto mt-4 px-4">
+          {% for category, message in messages %}
+            <div class="p-3 rounded-lg mb-2 text-sm
+                {% if category == 'success' %}
+                    bg-green-100 text-green-700
+                {% else %}
+                    bg-red-100 text-red-700
+                {% endif %}
+            ">
+                {{ message }}
+            </div>
+          {% endfor %}
+        </div>
+      {% endif %}
+    {% endwith %}
+
+    <!-- MAIN CONTENT -->
+    <div class="max-w-6xl mx-auto px-4 py-6">
+        {% block content %}
+        {% endblock %}
+    </div>
+ 
+    {% if request.path not in ['/login', '/register'] %}
+<!-- CTA SECTION -->
+<div class="bg-[#4B3935] text-white px-6 py-10 mt-10 rounded-t-2xl">
+
+    <div class="max-w-6xl mx-auto flex flex-col md:flex-row items-center justify-between gap-6">
+
+        <div>
+            <h2 class="text-2xl font-bold">
+                Siap Memulai Perjalanan Membaca?
+            </h2>
+            <p class="text-gray-300 mt-2">
+                Bergabunglah dengan BlockRead dan temukan buku favoritmu hari ini
+            </p>
+        </div>
+
+        <a href="/register">
+            <button class="bg-white text-[#4B3935] px-6 py-3 rounded-lg font-semibold hover:opacity-90 transition">
+                Daftar Sekarang →
+            </button>
+        </a>
+
+    </div>
+
+</div>
+
+<!-- FOOTER -->
+<footer class="bg-[#3a2c29] text-white py-6">
+
+    <div class="max-w-6xl mx-auto px-6 flex flex-col md:flex-row justify-between items-center gap-4">
+
+        <p class="text-sm">
+            © 2026 BlockRead. All rights reserved.
+        </p>
+
+        <!-- SOCIAL -->
+        <div class="flex gap-5 text-lg">
+
+    <a href="https://www.facebook.com/armanicky.alezio.donavan" target="_blank"
+       class="hover:text-blue-400 transition transform hover:scale-110">
+        <i class="fab fa-facebook"></i>
+    </a>
+
+    <a href="https://www.instagram.com/dnnnvn/" target="_blank"
+       class="hover:text-pink-400 transition transform hover:scale-110">
+        <i class="fab fa-instagram"></i>
+    </a>
+
+</div>
+
+</footer>
+{% endif %}
+
+</body>
+</html>

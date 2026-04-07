@@ -1,0 +1,91 @@
+{% extends "admin_layout.html" %}
+
+{% block content %}
+
+<!-- HEADER -->
+<div class="flex justify-between items-center mb-6">
+    <div>
+        <h1 class="text-3xl font-bold text-[#4B3935]">
+            Manage Books
+        </h1>
+        <p class="text-gray-600">
+            Add, edit, and manage book inventory
+        </p>
+    </div>
+
+    <!-- ADD BUTTON -->
+    <a href="/admin/buku/tambah">
+    <button class="bg-[#4B3935] text-white px-4 py-2 rounded-lg hover:bg-[#3a2c29]">
+        + Tambah Buku
+    </button>
+</a>
+</div>
+
+<!-- TABLE -->
+<div class="bg-white rounded-xl shadow-md overflow-hidden">
+
+    <table class="w-full text-left border-collapse">
+
+    <thead class="bg-gray-100">
+        <tr>
+            <th class="p-3">Code</th>
+            <th class="p-3">Title</th>
+            <th class="p-3">Author</th>
+            <th class="p-3">Stock</th>
+            <th class="p-3">Status</th>
+            <th class="p-3">Action</th>
+        </tr>
+    </thead>
+
+    <tbody>
+
+{% for b in books %}
+<tr class="border-b hover:bg-gray-50 transition">
+
+    <td class="p-4">{{ b['code'] }}</td>
+    <td class="p-4">{{ b['title'] }}</td>
+    <td class="p-4">{{ b['author'] }}</td>
+    <td class="p-4">{{ b['stock'] }}</td>
+
+    <td class="p-4">
+        {% if b['stock'] > 0 %}
+        <span class="bg-green-100 text-green-700 px-2 py-1 rounded text-sm">
+            Available
+        </span>
+        {% else %}
+        <span class="bg-red-100 text-red-700 px-2 py-1 rounded text-sm">
+            Out of Stock
+        </span>
+        {% endif %}
+    </td>
+
+    <td class="p-4 space-x-2">
+
+    <!-- EDIT -->
+    <a href="/admin/buku/edit/{{ b['id'] }}">
+        <button class="bg-yellow-100 text-yellow-700 px-3 py-1 rounded text-sm">
+            Edit
+        </button>
+    </a>
+
+    <!-- DELETE -->
+    <form method="POST" action="/admin/buku/delete/{{ b['id'] }}" 
+          onsubmit="return confirm('Yakin mau hapus buku ini?')"
+          style="display:inline;">
+        <button class="bg-red-100 text-red-700 px-3 py-1 rounded text-sm">
+            Delete
+        </button>
+    </form>
+
+</td>
+
+</tr>
+{% endfor %}
+
+</tbody>
+
+    </table>
+
+</div>
+
+{% endblock %}

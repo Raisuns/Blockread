@@ -1,0 +1,80 @@
+{% extends "admin_layout.html" %}
+
+{% block content %}
+
+<!-- HEADER -->
+<div class="flex justify-between items-center mb-6">
+    <div>
+        <h1 class="text-3xl font-bold text-[#4B3935]">
+            Manage Borrowings
+        </h1>
+        <p class="text-gray-600">
+            Track and manage book borrowings
+        </p>
+    </div>
+
+    <button class="bg-[#4B3935] text-white px-4 py-2 rounded-lg hover:bg-[#3a2c29]">
+        + Add Borrowing
+    </button>
+</div>
+
+<!-- TABLE -->
+<div class="bg-white rounded-xl shadow-md overflow-hidden">
+
+    <table class="w-full text-left">
+
+        <thead class="bg-[#4B3935] text-white">
+            <tr>
+                <th class="p-4">User</th>
+                <th class="p-4">Book</th>
+                <th class="p-4">Quantity</th>
+                <th class="p-4">Borrow Date</th>
+                <th class="p-4">Return Date</th>
+                <th class="p-4">Status</th>
+                <th class="p-4">Action</th>
+            </tr>
+        </thead>
+
+        <tbody>
+{% for b in borrowings %}
+<tr class="border-b 
+    {% if b['status_label'] == 'overdue' %} bg-red-50 {% endif %}
+    {% if b['status_label'] == 'returned' %} opacity-70 {% endif %}
+    ">
+    <td class="p-3">{{ b['username'] }}</td>
+    <td class="p-3">{{ b['title'] }}</td>
+    <td class="p-3">{{ b['quantity'] or 1 }}</td>
+    <td class="p-3">{{ b['borrow_date'] }}</td>
+    <td class="p-3">{{ b['return_date'] }}</td>
+
+    <td class="p-3">
+    {% if b['status_label'] != 'returned' %}
+    <form method="POST" action="/admin/return/{{ b['id'] }}">
+        <button class="bg-blue-500 text-white px-3 py-1 rounded text-sm hover:bg-blue-600">
+            Return
+        </button>
+    </form>
+    {% else %}
+    <button class="bg-gray-300 text-gray-600 px-3 py-1 rounded text-sm cursor-not-allowed">
+        Done
+    </button>
+    {% endif %}
+</td>   
+
+    <td class="p-3">
+        <form method="POST" action="/admin/return/{{ b['id'] }}">
+            <button class="bg-blue-500 text-white px-3 py-1 rounded text-sm">
+                Return
+            </button>
+        </form>
+    </td>
+
+</tr>
+{% endfor %}
+</tbody>
+
+    </table>
+
+</div>
+
+{% endblock %}

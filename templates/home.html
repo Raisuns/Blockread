@@ -1,0 +1,65 @@
+{% extends "layout.html" %}
+
+{% block content %}
+
+<!-- HERO -->
+<div class="text-center mt-10">
+    <h1 class="text-4xl font-bold text-[#4B3935] mb-4">
+        Welcome to BlockRead
+    </h1>
+    <p class="text-gray-600 mb-6">
+        Your modern digital library system
+    </p>
+
+    <!-- Search -->
+    <div class="max-w-xl mx-auto">
+        <input 
+            type="text"
+            placeholder="Search for books..."
+            class="w-full px-5 py-3 border-2 border-[#4B3935]/60 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#4B3935]"
+        >
+    </div>
+</div>
+
+<!-- FEATURED BOOKS -->
+<div class="mt-12 max-w-6xl mx-auto">
+
+    <h2 class="text-2xl font-bold text-[#4B3935] mb-6">
+        Featured Books
+    </h2>
+
+    <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6">
+
+        {% for book in books %}
+        <div class="bg-white rounded-xl shadow-md p-4 hover:shadow-xl hover:-translate-y-1 transition duration-300 flex flex-col">
+
+            <img src="{{ url_for('static', filename='img/' + (book['cover'] if book['cover'] else 'default.png')) }}"
+     class="w-full object-cover rounded-lg mb-4">
+
+            <h3 class="font-semibold text-[#4B3935]">{{ book['title'] }}</h3>
+            <p class="text-sm text-gray-500">{{ book['author'] }}</p>
+
+            {% if book['stock'] > 0 %}
+            <span class="inline-block mt-2 text-xs bg-green-100 text-green-700 px-2 py-1 rounded">
+                Available
+            </span>
+            {% else %}
+            <span class="inline-block mt-2 text-xs bg-red-100 text-red-700 px-2 py-1 rounded">
+                Out of Stock
+            </span>
+            {% endif %}
+
+            <a href="/detail/{{ book['id'] }}">
+                <button class="mt-4 w-full bg-[#4B3935] text-white py-2 rounded-lg hover:bg-[#3a2c29] transition">
+                    View Details
+                </button>
+            </a>
+
+        </div>
+        {% endfor %}
+
+    </div>
+
+</div>
+
+{% endblock %}

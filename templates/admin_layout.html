@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Admin Panel</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+
+<body class="bg-[#F0E7D5]">
+
+<div class="flex">
+
+    <!-- SIDEBAR -->
+   <div class="w-64 h-screen bg-[#4B3935] text-white fixed flex flex-col">
+
+    <!-- LOGO -->
+    <div class="p-6 text-lg font-bold border-b border-[#6a524c]">
+         BlockRead
+        <p class="text-sm text-gray-300">Admin Panel</p>
+    </div>
+
+    <!-- PROFILE -->
+    <div class="flex flex-col items-center py-6 border-b border-[#6a524c]">
+        <div class="w-16 h-16 bg-white rounded-full flex items-center justify-center text-[#4B3935] text-xl">
+            👤
+        </div>
+        <p class="mt-3 font-semibold">Administrator</p>
+        <p class="text-sm text-gray-300">Admin</p>
+    </div>
+
+    <!-- MENU -->
+    <a href="/admin"
+   class="block px-3 py-2 rounded transition
+   {% if active_page == 'dashboard' %}
+       bg-[#3a2c29]
+   {% else %}
+       hover:bg-[#3a2c29]
+   {% endif %}">
+     Dashboard
+</a>
+
+<a href="/admin/buku"
+   class="block px-3 py-2 rounded transition
+   {% if active_page == 'buku' %}
+       bg-[#3a2c29]
+   {% else %}
+       hover:bg-[#3a2c29]
+   {% endif %}">
+     Kelola Buku
+</a>
+
+<a href="/admin/peminjaman"
+   class="block px-3 py-2 rounded transition
+   {% if active_page == 'peminjaman' %}
+       bg-[#3a2c29]
+   {% else %}
+       hover:bg-[#3a2c29]
+   {% endif %}">
+     Peminjaman
+</a>
+
+ <!-- USER -->
+    <a href="/admin/user"
+   class="block px-3 py-2 rounded transition
+   {% if active_page == 'user' %}
+       bg-[#3a2c29]
+   {% else %}
+       hover:bg-[#3a2c29]
+   {% endif %}">
+     User
+</a>
+
+    <!-- LOGOUT -->
+    <a href="/logout"
+       class="block px-3 py-2 rounded transition hover:bg-[#3a2c29] mt-6">
+         Keluar
+    </a>
+
+
+</div>
+
+    <!-- CONTENT -->
+    <div class="ml-64 w-full p-6">
+
+        {% block content %}
+        {% endblock %}
+
+    </div>
+
+</div>
+
+</body>
+</html>
